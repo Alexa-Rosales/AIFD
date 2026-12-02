@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OY, A.I - RESPONSE</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif (Commanding Display Serif) & Plus Jakarta Sans (Clean Editorial Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Theme Tokens matching Studio Sage / Obsidian / Acid Chartreuse System -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#EAECE6',     // Warm Architectural Stone / Pale Sage Grey
+            surface: '#F3F4F0',    // Elevated Modular Card Surface
+            obsidian: '#181A17',   // Deep Obsidian Charcoal Text & Structural Borders
+            muted: '#4E534B',      // Secondary Metadata Text
+            acid: '#D4F34A',       // Vibrant Acid Chartreuse / Studio Highlighter Accent
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Studio Surface & Typography Rendering */
+    body {
+      background-color: #EAECE6;
+      color: #181A17;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #D4F34A;
+      color: #181A17;
+    }
+
+    /* Subtle Text-Stroke Outline for Decorative Hero Background Typography */
+    .hero-outline-text {
+      -webkit-text-stroke: 1.5px rgba(24, 26, 23, 0.16);
+      color: transparent;
+      user-select: none;
+    }
+
+    /* Classic Drop Cap in Obsidian & Chartreuse Accent */
+    .editorial-dropcap::first-letter {
+      float: left;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 4.75rem;
+      line-height: 0.78;
+      padding-top: 0.25rem;
+      padding-right: 0.7rem;
+      padding-bottom: 0.1rem;
+      color: #181A17;
+      text-shadow: 3px 3px 0px #D4F34A;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       1. FULL-WIDTH HERO CONTAINER (100vw)
+       ===================================================================== -->
+  <header class="relative w-full border-b-[1.5px] border-obsidian overflow-hidden bg-canvas">
+    
+    <!-- Full-Screen Ambient Geometric / Kinetic Particle Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+    <!-- Decorative Background Stroke Typography -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <span class="hero-outline-text font-serif uppercase text-[22vw] leading-none tracking-tight whitespace-nowrap">
+        OY, A.I - RESPONSE
+      </span>
+    </div>
+
+    <!-- Foreground Hero Content -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-12 sm:pb-16">
+      
+      <!-- Massive Commanding Uppercase Serif Display Title -->
+      <h1 class="font-serif uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.92] tracking-[-0.015em] text-obsidian">
+        OY, A.I - RESPONSE
+      </h1>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. FOCUSED READING CONTAINER (USER RESPONSE ONLY)
+       ===================================================================== -->
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 flex-grow">
+    <article class="bg-surface border-[1.5px] border-obsidian rounded-2xl p-6 sm:p-10 lg:p-12 shadow-[6px_6px_0px_#181A17]">
+      <div id="essay-body" class="space-y-7 font-sans font-normal text-base sm:text-[1.125rem] leading-[1.85] text-obsidian">
+        <p class="editorial-dropcap">
+          After reading "Oy, A.I.” by Jaron Lanier, I found his perspective interesting and reflective of what we are currently dealing with. I agree that AI shouldn’t be seen as having human characteristics just because it was built on human creativity based on our labor, writing, and art. But his concerns are eye-opening; personally, my thoughts on AI are similar to his concerns: people have become reliant on what AI can produce. AI has become a useful tool for productivity, convenience, and instant production to get things done and develop your ideas more easily. People are overlooking and losing individuality in their crafts and labor. As someone who is majoring in graphic design, there is a process in each art design and time but the amounts of softwares and apps that has build in AI makes it harder to not want to strive away from it, making it enticing. What matters is that there needs to be a balance between using AI and maintaining our creative work, seeing it as a tool, not as the only source to get things done in seconds, but finding a way to preserve your effort and individuality in your work.
+        </p>
+
+        <p>
+          Lanier mentions the Talmud comparing the importance of having different perspectives and preserving human dignity by crediting the people whose work helps AI develop. I agree because AI is not meant to be used as a chatbot but as a way to explore your creativity and find ways to make contributions more visible and not hidden. Overall, I think AI is not a bad thing; it is useful, but it is about finding a balance in using it, not for attachment.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT: AMBIENT GEOMETRIC CANVAS (RESPECTING REDUCED MOTION)
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMotionPaused = prefersReducedMotion;
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const PARTICLE_TYPES = ['asterisk', 'crosshair', 'coordinate', 'diamond'];
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(randomY = true) {
+        const type = PARTICLE_TYPES[Math.floor(Math.random() * PARTICLE_TYPES.length)];
+        const size = 10 + Math.random() * 16;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -30,
+          vx: -0.45 - Math.random() * 0.85,
+          vy: 0.55 + Math.random() * 1.15,
+          size: size,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.025,
+          opacity: 0.25 + Math.random() * 0.45,
+          isAcidAccent: Math.random() > 0.72,
+          type: type,
+          coordText: `[${Math.floor(Math.random() * 90 + 10)},${Math.floor(Math.random() * 90 + 10)}]`
+        };
+      }
+
+      function initParticles() {
+        resizeCanvas();
+        const count = Math.min(34, Math.max(16, Math.floor((width * height) / 28000)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(true));
+        }
+      }
+
+      function drawParticle(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = p.opacity;
+
+        const strokeColor = p.isAcidAccent ? '#8BA61C' : '#181A17';
+        ctx.strokeStyle = strokeColor;
+        ctx.fillStyle = strokeColor;
+        ctx.lineWidth = 1.25;
+
+        if (p.type === 'asterisk') {
+          ctx.rotate(p.rotation);
+          const r = p.size * 0.55;
+          for (let i = 0; i < 3; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(-r, 0);
+            ctx.lineTo(r, 0);
+            ctx.stroke();
+          }
+        } else if (p.type === 'crosshair') {
+          const r = p.size * 0.6;
+          ctx.beginPath();
+          ctx.moveTo(-r, 0);
+          ctx.lineTo(r, 0);
+          ctx.moveTo(0, -r);
+          ctx.lineTo(0, r);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (p.type === 'diamond') {
+          ctx.rotate(p.rotation);
+          const r = p.size * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(0, -r);
+          ctx.lineTo(r, 0);
+          ctx.lineTo(0, r);
+          ctx.lineTo(-r, 0);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (p.type === 'coordinate') {
+          ctx.font = '500 10px "Plus Jakarta Sans", monospace';
+          ctx.fillText(p.coordText, 0, 0);
+        }
+
+        ctx.restore();
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (!isMotionPaused) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.vRot;
+
+            if (p.y > height + 30) {
+              p.y = -25;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -40) {
+              p.x = width + 30;
+            }
+          }
+
+          drawParticle(p);
+        }
+
+        if (!isMotionPaused) {
+          requestAnimationFrame(renderFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (isMotionPaused) {
+          renderFrame();
+        }
+      }, { passive: true });
+
+      initParticles();
+      renderFrame();
+    });
+  </script>
+</body>
+</html>
